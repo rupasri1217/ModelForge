@@ -1,97 +1,103 @@
-# DL-Playground: A Visual Pytorch Deep Learning Prototyping Tool
-<h3>
-  Built in collaboration with 
-  <a href="https://dsgiitr.in/" target="_blank">
-    <img src="https://github.com/user-attachments/assets/78e8c579-2b32-4806-9601-753fd786c5e5" width="45" style="vertical-align: middle;" alt="DSG Logo">
-  </a>
-  &nbsp;×&nbsp;
-  <a href="https://sdslabs.co/" target="_blank">
-    <img src="https://github.com/user-attachments/assets/8b366d57-6f39-4e91-a065-a83dfceed571" width="70" style="vertical-align: middle;" alt="SDSLabs Logo">
-  </a>
-</h3>
-<br>
+<div align="center">
 
-**DL-Playground is an interactive, web-based visual editor for designing, prototyping, and understanding PyTorch neural network architectures.**
+# ModelForge
+### Machine Learning Experimentation Workbench
 
-This tool provides an intuitive drag-and-drop interface that empowers developers and learners to build complex deep learning models without writing code from scratch. See your architecture come to life, from individual layers to complete computational graphs, and instantly generate the corresponding Python code.
+Design. Train. Evaluate. Optimize.
 
-## Watch Demo
-<a href="https://www.youtube.com/watch?v=fR5L05nidVM">
-<img src="https://github.com/user-attachments/assets/3499f9df-f0ed-49a7-ac69-0bf1d80318c6" alt="DL-Playground Demo" width="100%">
-</a>
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+
+</div>
 
 ---
 
-## Getting Started
+## Overview
+ModelForge is a machine learning experimentation project designed to bring neural network architecture design, dataset preparation, model training, performance evaluation and experiment comparison into a unified visual workbench.
 
-To get the application running locally, follow these steps.
+## Problem Statement
+Machine learning experimentation often involves multiple notebooks, scripts, configuration files and visualization tools. This fragmentation makes it difficult to compare models consistently, track changes and understand how architectural choices affect results. ModelForge aims to streamline this process through a structured, reproducible experimentation workflow.
 
-### 1. Clone the Repository
+## Objectives
+- Simplify visual neural network design and prototyping.
+- Organize datasets, model configurations and training experiments.
+- Enable consistent evaluation and comparison of model performance.
+- Explore practical applications such as predictive maintenance.
 
-```bash
-git clone https://github.com/your-username/DL-Playground.git
-cd DL-Playground
+## Product Design
+| Module | Purpose |
+|---|---|
+| 🧩 Visual Model Builder | Construct neural network architectures using configurable layers |
+| 💻 PyTorch Code Generation | Convert visual architectures into Python model definitions |
+| 📁 Dataset Management | Import, preprocess and split datasets for experiments |
+| ⚙️ Training Configuration | Configure optimizers, learning rates, epochs and batch sizes |
+| 📈 Training Visualization | Inspect loss curves and model performance across epochs |
+| 🧪 Experiment Tracking | Record model configurations, hyperparameters and run results |
+| 📊 Model Evaluation | Compare task-appropriate metrics, including accuracy, precision, recall, F1 and error measures |
+| 🔬 Model Inspection | Examine tensor dimensions, parameters and intermediate outputs |
+| 🏭 Predictive Maintenance | Explore machine learning for identifying equipment failure risk |
+| 📄 Experiment Export | Generate reproducible configuration and evaluation reports |
+
+## System Architecture
+The proposed design integrates a React and TypeScript visual interface with a FastAPI backend. PyTorch provides the model-building and training capabilities, while experiment management organizes dataset configurations, metrics, training results and model artifacts.
+
+```mermaid
+flowchart TD
+    U[ML Engineer or Researcher] --> V[Visual Workbench]
+    V --> G[Model Graph and Configuration]
+    V --> D[Dataset Management]
+    G --> API[FastAPI Backend]
+    D --> API
+    API --> P[PyTorch Model]
+    P --> T[Training and Validation]
+    T --> E[Evaluation Engine]
+    E --> X[Experiment Records]
+    X --> C[Comparison Dashboard]
+    C --> U
 ```
 
-### 2. Run the setup script (Docker required)
+## Experiment Workflow
+1. Choose a dataset and define the prediction task.
+2. Prepare training, validation and test splits.
+3. Design a neural network or select a baseline model.
+4. Configure training parameters and run an experiment.
+5. Evaluate the model using task-appropriate metrics.
+6. Compare experiments under consistent dataset and evaluation conditions.
+7. Review performance trade-offs and export the experiment configuration and results.
 
-```bash
-chmod +x setup.sh
-./setup.sh
-```
+## Practical Use Case
+An ML engineer investigating equipment failure prediction can compare alternative model architectures using sensor readings. By tracking training configurations, validation results and held-out test metrics, the engineer can assess which experiments provide useful predictive performance before considering real-world deployment.
 
-The frontend will be available at `http://localhost:7000`. Open this URL in your browser to start using the playground!
-
----
-
-## Key Features
-
-- **Visual Graph Editor**: Built with React Flow, allowing for intuitive drag-and-drop construction of models. Connect, arrange, and configure layers with ease.
-- **Extensive Node Library**: A rich collection of PyTorch layers and operations, including:
-  - **Core Layers**: Linear, Activations (ReLU, Sigmoid, etc.), Softmax, Flatten, Reshape.
-  - **Convolutional/Vision**: Conv2d, MaxPool2d, AvgPool2d, Upsample, Residual Blocks.
-  - **Recurrent/Sequence**: LSTM, GRU, RNN, Multi-head Attention, Embeddings.
-  - **Losses & Metrics**: MSELoss, CrossEntropyLoss, BCELoss, Accuracy.
-- **Real-time Code Generation**: Instantly compiles the visual graph into a clean, readable, and copy-pasteable PyTorch `nn.Module` class, complete with `__init__` and `forward` methods.
-- **Modular & Reusable Components**: Encapsulate parts of your graph into custom modules and reuse them throughout your architecture, promoting a clean and organized workflow.
-- **Live Shape Inference**: Calculates and displays tensor shapes as you build, helping to debug shape-related errors before they happen.
-- **Model Inspection**: Leverage the integrated `torchlens` backend to analyze and visualize model summaries and internal states.
-- **Built-in Code Editor**: A Monaco-powered editor to view and refine the generated Python code directly in the application.
-- **Export to Image**: Export your final graph visualization as a PNG image for documentation or presentations.
-
----
+## Evaluation Methodology
+| Task | Example metrics |
+|---|---|
+| Classification | Accuracy, precision, recall, F1-score, confusion matrix |
+| Regression | MAE, MSE, RMSE, R² |
+| Training efficiency | Training time, convergence, parameter count |
+| Generalization | Validation and held-out test performance |
 
 ## Technology Stack
+- **Frontend:** React, TypeScript, React Flow
+- **Backend:** Python, FastAPI
+- **Deep learning:** PyTorch, TorchLens
+- **Data and evaluation:** NumPy, pandas, scikit-learn
+- **Infrastructure:** Docker, Git
 
-- **Frontend**:
-  - **Framework**: React
-  - **Language**: TypeScript
-  - **Graph Visualization**: React Flow
-- **Backend**:
-  - **Framework**: FastAPI
-  - **Language**: Python
-  - **Deep Learning**: PyTorch
-  - **Model Analysis**: TorchLens
+## Design Principles
+- Reproducible experiments and consistent evaluation
+- Clear separation of training, validation and test data
+- Modular architecture and reusable model components
+- Transparent reporting of model limitations
+- Evidence-based model selection rather than isolated accuracy claims
 
----
-
-## How to Use
-
-1. **Open the Application**: Navigate to the frontend URL in your browser.
-2. **Add Nodes**: Drag layers and operations from the sidebar onto the canvas.
-3. **Configure Nodes**: Click on a node to adjust parameters like kernel size, output features, etc.
-4. **Connect Nodes**: Drag from the output handle of one node to the input handle of another to create a connection.
-5. **View Generated Code**: As you build the graph, the corresponding PyTorch code will automatically update in the "Code" panel.
-6. **Create Modules**: Select a group of nodes using <kbd>Shift + L-Click</kbd> and save a module to create your own building block.
-7. **Export**: Use the export buttons to save a SVG image of your graph or copy the generated Python code.
+## Target Users
+Machine learning engineers, AI researchers, data scientists and students exploring deep learning architectures and applied ML experimentation.
 
 ---
 
-## Contributing and License
-This project is licensed under the MIT License. Please see the [LICENSE](LICENSE) file for details.
-If you use DL-Playground in academic work, competitions, or third-party tools, please credit the project:
-- **Project:** DL-Playground
-- **Organization:** DSG & SDSLabs, IIT Roorkee
-- **Repository:** https://github.com/dsgiitr/DL-Playground
-
-Contributions are welcome! If you have ideas for new features, bug fixes, or improvements, please feel free to open an issue or submit a pull request. See [CONTRIBUTING.md](./CONTRIBUTING.md) for more details.
+## Source Attribution & License
+Foundation: [DL-Playground](https://github.com/dsgiitr/DL-Playground) by DSG and SDSLabs, IIT Roorkee. The original MIT license, copyright notices and source history are retained. Refer to the upstream repository for its setup instructions.
