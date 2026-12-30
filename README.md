@@ -98,6 +98,3 @@ An ML engineer investigating equipment failure prediction can compare alternativ
 Machine learning engineers, AI researchers, data scientists and students exploring deep learning architectures and applied ML experimentation.
 
 ---
-
-## Source Attribution & License
-Foundation: [DL-Playground](https://github.com/dsgiitr/DL-Playground) by DSG and SDSLabs, IIT Roorkee. The original MIT license, copyright notices and source history are retained. Refer to the upstream repository for its setup instructions.
